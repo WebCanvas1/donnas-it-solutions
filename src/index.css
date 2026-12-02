@@ -668,3 +668,9 @@ img { max-width: 100%; }
  .mobile-contact-bar a:focus-visible{outline:3px solid #ffdf19;outline-offset:3px}
  .site-footer{padding-bottom:85px}
 }
+/* Shared article typography keeps every post comfortable to read. */
+.blog-page article.resource-inner>p:not(.eyebrow){font-size:18px;line-height:1.85;color:#293d30;margin:0 0 20px;max-width:78ch}
+.blog-page article.resource-inner>h2{font-size:26px;line-height:1.35;margin:34px 0 16px;max-width:65ch}
+.blog-page article.resource-inner>p.blog-lead{font-size:20px;line-height:1.75;margin-bottom:26px}
+.blog-page article.resource-inner>p.blog-contact-cta{margin-top:44px;padding-top:12px;margin-bottom:28px}
+@media(max-width:700px){.blog-page article.resource-inner>p:not(.eyebrow){font-size:17px;line-height:1.8}.blog-page article.resource-inner>h2{font-size:23px}.blog-page article.resource-inner>p.blog-lead{font-size:18px}.blog-page article.resource-inner>p.blog-contact-cta{margin-top:36px}}
