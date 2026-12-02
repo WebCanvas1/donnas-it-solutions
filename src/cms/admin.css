@@ -45,3 +45,4 @@
 .admin-shell .admin-toast button { width: 100%; height: auto; min-height: 44px; margin-top: 10px; padding: 10px 18px; font-size: 15px; font-weight: 600; background: #173f29; color: #fff; border-radius: 8px; }
 .admin-toast-error button { background: #a2231b; }
 @media(max-width:600px) { .admin-toast-region { inset: 0; width: auto; padding: 16px; }.admin-toast { padding: 20px; } }
+.admin-blog-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.admin-blog-actions button:first-child{background:#216b40;color:#fff;border-color:#216b40;font-weight:700;min-height:44px;padding:10px 20px}
