@@ -70,6 +70,8 @@ export default function App() {
     };
     const resolvedTitle = path.startsWith('/blog/') ? 'E-Waste Recycling Insights | Donna’s IT Solutions' : pageMeta[path]?.[0] || title;
     const resolvedDescription = path.startsWith('/blog/') ? 'Practical Sydney e-waste recycling and IT equipment disposal insights.' : pageMeta[path]?.[1] || description;
+    // Article metadata belongs to BlogPage and its server-provided article data.
+    if (!path.startsWith('/blog/')) {
     document.title = resolvedTitle;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (meta) meta.content = resolvedDescription;
@@ -81,6 +83,7 @@ export default function App() {
     if (ogUrl) ogUrl.content = 'https://donnasitsolutions.com.au' + (service ? '/services/' + service.slug : path === '/privacy-policy' || path === '/terms-and-conditions' || path === '/partners' || !!pageMeta[path] || path.startsWith('/blog/') ? path : '/');
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = 'https://donnasitsolutions.com.au' + (service ? '/services/' + service.slug : path === '/privacy-policy' || path === '/terms-and-conditions' || path === '/partners' || !!pageMeta[path] || path.startsWith('/blog/') ? path : '/');
+    }
     if (!window.location.pathname.startsWith('/admin')) {
       const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
       analytics.gtag?.('event', 'page_view', {

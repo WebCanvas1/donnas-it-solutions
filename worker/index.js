@@ -43,7 +43,7 @@ async function blogSeoPage(request,env,path) {
  if(!response.ok)return response;
  let html=await response.text();
  const canonical='https://donnasitsolutions.com.au'+(slug?'/blog/'+slug:'/blog');
- const title=post?(post.seoTitle||post.title)+' | Donna’s IT Solutions':"E-Waste Recycling Blog Sydney | Donna's IT Solutions";
+ const title=post?(/donna[’']s it solutions/i.test(post.seoTitle||post.title)?(post.seoTitle||post.title):(post.seoTitle||post.title)+' | Donna’s IT Solutions'):"E-Waste Recycling Blog Sydney | Donna's IT Solutions";
  const description=post?(post.metaDescription||post.excerpt):'Practical articles on Sydney e-waste recycling, computer disposal and responsible IT equipment recycling.';
  html=html.replace(/<title>[^<]*<\/title>/,'<title>'+escapeSeo(title)+'</title>')
  .replace(/(<meta name="description" content=")[^"]*(")/,'$1'+escapeSeo(description)+'$2')
@@ -51,13 +51,15 @@ async function blogSeoPage(request,env,path) {
  .replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+escapeSeo(description)+'$2')
  .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+canonical+'$2')
  .replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2');
+ const posts=post?[safeBlog(post)]:(await allBlogPosts(env)).map(safeBlog);
+ // Supply public content before React mounts, without a crawler-blocked API dependency.
+ html=html.replace('</head>','<script id="blog-initial-data" type="application/json">'+JSON.stringify({slug:slug||null,posts}).replace(/</g,'\\u003c')+'</script></head>');
  if(post){
- const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title,description,mainEntityOfPage:canonical,datePublished:post.publishedAt,dateModified:post.updatedAt||post.publishedAt,author:{'@type':'Organization',name:"Donna's IT Solutions"},publisher:{'@type':'Organization',name:"Donna's IT Solutions"},...(post.image?{image:post.image}:{})};
+ const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title,description,mainEntityOfPage:canonical,datePublished:post.publishedAt,dateModified:post.updatedAt||post.publishedAt,author:{'@type':'Organization',name:"Donna's IT Solutions"},publisher:{'@type':'Organization',name:"Donna's IT Solutions"},...(post.image?{image:new URL(post.image,canonical).href}:{})};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head>');
  const article='<article><h1>'+escapeSeo(post.title)+'</h1><p>'+escapeSeo(post.excerpt)+'</p>'+post.body.split(/\n\s*\n/).map(p=>p.startsWith('## ')?'<h2>'+escapeSeo(p.slice(3))+'</h2>':'<p>'+escapeSeo(p)+'</p>').join('')+'</article>';
  html=html.replace(/<div id="root">[\s\S]*<\/div>\s*(?=<\/body>)/,'<div id="root"><main>'+article+'</main></div>');
  } else {
- const posts=await allBlogPosts(env);
  const list='<main><h1>E-waste recycling insights</h1>'+posts.map(p=>'<article><h2><a href="/blog/'+p.slug+'">'+escapeSeo(p.title)+'</a></h2><p>'+escapeSeo(p.excerpt)+'</p></article>').join('')+'</main>';
  html=html.replace(/<div id="root">[\s\S]*<\/div>\s*(?=<\/body>)/,'<div id="root">'+list+'</div>');
  }

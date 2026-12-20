@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Allow: /api/blog$
 
 Sitemap: https://donnasitsolutions.com.au/sitemap.xml
 Sitemap: https://donnasitsolutions.com.au/sitemap-blog.xml
