@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Header, Footer } from '@/components/Layout';
 import { HomePage } from '@/components/HomePage';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { BlogPage } from '@/components/BlogPage';
 import { PartnerPage } from '@/components/PartnerPage';
 import { EnquiryAssistant } from '@/components/EnquiryAssistant';
@@ -122,6 +123,7 @@ export default function App() {
     {content}
     <Footer onNavigate={navigate} />
     <EnquiryAssistant />
+    {path === "/" && <ChristmasPromo />}
   </div>;
 }
 
